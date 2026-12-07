@@ -1,15 +1,15 @@
 from uuid import uuid4
 
 from sqlalchemy import ForeignKey
-
-from app.db import Base
 from sqlalchemy.orm import Mapped, mapped_column
+
+from app.core.db import Base
 
 
 class User(Base):
     __tablename__ = "users"
     id: Mapped[str] = mapped_column(default=lambda: str(uuid4()), primary_key=True)
-    name: Mapped[str]
+    name: Mapped[str] = mapped_column(unique=True)
     age: Mapped[int]
     password: Mapped[str]
     role: Mapped[str] = mapped_column(default="user")

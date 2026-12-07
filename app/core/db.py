@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 URL = "sqlite:///./task.db"
 engine = create_engine(URL, connect_args={"check_same_thread": False})

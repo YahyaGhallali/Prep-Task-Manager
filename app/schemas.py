@@ -1,4 +1,6 @@
-from pydantic import BaseModel, Field
+from typing import Optional
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class LoginRequest(BaseModel):
@@ -32,7 +34,18 @@ class TaskRequest(BaseModel):
     )
 
 
+class TaskUpdate(BaseModel):
+    name: Optional[str] = Field(
+        default=None,
+        alias="name",
+        description="The updated name of the task",
+        examples=["Updated Task 1"],
+    )
+
+
 class TaskResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     name: str = Field(
         ..., alias="name", description="The name of the task", examples=["Task 1"]
     )
@@ -42,3 +55,17 @@ class TaskResponse(BaseModel):
         description="The ID of the task",
         examples=["123e4567-e89b-12d3-a456-426614174000"],
     )
+
+
+class UserResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    name: str
+    age: int
+    role: str
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
