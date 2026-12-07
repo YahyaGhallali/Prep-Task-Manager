@@ -12,6 +12,7 @@ class User(Base):
     name: Mapped[str]
     age: Mapped[int]
     password: Mapped[str]
+    role: Mapped[str] = mapped_column(default="user")
 
 
 class Task(Base):
