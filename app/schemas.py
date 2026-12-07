@@ -1,26 +1,24 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 
-class Task(BaseModel):
-    id: str
-    title: str
-    description: str
-    check: bool
-    user_id: str
+class LoginRequest(BaseModel):
+    name: str
+    password: str
+
+
+class RegisterRequest(BaseModel):
+    name: str
+    age: int
+    password: str
 
 
 class TaskRequest(BaseModel):
-    title: str
-    description: str
+    id: str
+    user_id: str
+    name: str
 
 
 class TaskResponse(BaseModel):
     id: str
-    title: str
-    description: str
-    check: bool
-
-
-class User(BaseModel):
-    id:str
+    user_id: str
     name: str

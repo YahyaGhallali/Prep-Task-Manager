@@ -1,9 +1,9 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
-SQL_ALCHEMY_DB_URL = "sqlite:///./task_manager.db"
+URL = "sqlite:///./task.db"
+engine = create_engine(URL, connect_args={"check_same_thread": False})
 
-engine = create_engine(SQL_ALCHEMY_DB_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(engine)
 
 

@@ -1,24 +1,21 @@
-import uuid
-from db import Base
-from sqlalchemy.orm import mapped_column, Mapped
+from uuid import uuid4
+
 from sqlalchemy import ForeignKey
 
-
-class TaskModel(Base):
-    __tablename__ = "tasks"
-    id: Mapped[str] = mapped_column(
-        default_factory=lambda: str(uuid.uuid4()), primary_key=True
-    )
-    title: Mapped[str] = mapped_column(default=None)
-    description: Mapped[str] = mapped_column(default=None)
-    check: Mapped[bool] = mapped_column(default=False)
-
-    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"))
+from app.db import Base
+from sqlalchemy.orm import Mapped, mapped_column
 
 
-class UserModel(Base):
+class User(Base):
     __tablename__ = "users"
-    id: Mapped[str] = mapped_column(
-        default_factory=lambda: str(uuid.uuid4()), primary_key=True
-    )
-    name: Mapped[str] = mapped_column(default=None)
+    id: Mapped[str] = mapped_column(default=lambda: str(uuid4()), primary_key=True)
+    name: Mapped[str]
+    age: Mapped[int]
+    password: Mapped[str]
+
+
+class Task(Base):
+    __tablename__ = "tasks"
+    id: Mapped[str] = mapped_column(default=lambda: str(uuid4()), primary_key=True)
+    name: Mapped[str]
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"))
